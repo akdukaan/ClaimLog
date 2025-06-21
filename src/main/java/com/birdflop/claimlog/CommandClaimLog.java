@@ -3,6 +3,7 @@ package com.birdflop.claimlog;
 import me.ryanhamshire.GriefPrevention.Claim;
 import me.ryanhamshire.GriefPrevention.GriefPrevention;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -49,11 +50,14 @@ public class CommandClaimLog implements TabExecutor {
                 Lang.sendMessage(sender, Lang.COMMAND_NO_PERMISSION);
                 return true;
             }
-            String claim = GriefPrevention.instance.dataStore.getClaimAt(player.getLocation(), true, null).getID().toString();
-            if (claim.equalsIgnoreCase("")) {
+            Location location = player.getLocation();
+            Claim claim = GriefPrevention.instance.dataStore.getClaimAt(location, true, null);
+            if (claim == null) {
                 Lang.sendMessage(player, Lang.CLAIM_DOESNT_EXIST);
+                return true;
             }
-            String claimHistory = Util.getClaimHistoryString(claim);
+            String claimId = claim.getID().toString();
+            String claimHistory = Util.getClaimHistoryString(claimId);
             Lang.sendMessage(sender, claimHistory);
             return true;
         }

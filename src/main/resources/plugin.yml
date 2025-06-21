@@ -9,3 +9,13 @@ commands:
     description: shows claim history for claim or player
     permission: claimlog.command
     usage: /claimlog player|claim|here
+permissions:
+  claimlog.command.player:
+    children:
+      - "claimlog.command"
+  claimlog.command.claim:
+    children:
+      - "claimlog.command"
+  claimlog.command.here:
+    children:
+      - "claimlog.command"

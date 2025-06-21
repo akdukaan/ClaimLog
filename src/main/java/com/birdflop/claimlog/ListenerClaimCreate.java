@@ -8,8 +8,8 @@ import org.bukkit.event.Listener;
 import java.util.*;
 
 public class ListenerClaimCreate implements Listener {
-    @EventHandler
 
+    @EventHandler
     public void onClaimCreate(ClaimCreatedEvent event) {
         Claim claim = event.getClaim();
         String claimId = claim.getID().toString();

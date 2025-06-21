@@ -21,14 +21,14 @@ public class Lang {
 
     public static String TIME_FORMAT = "yyyy-MM-dd HH:mm:ss z";
     public static String COMMAND_NO_PERMISSION = "<red>You do not have permission for that command.";
-    public static String CLAIM_HISTORY_HEADER = "<orange>Showing claim history for {claim}";
+    public static String CLAIM_HISTORY_HEADER = "<gold>Showing claim history for {claim}";
     public static String CLAIM_HISTORY_CREATED = "<yellow>Created at {time} spanning from ({x1},{z1}) to ({x2},{z2})";
     public static String CLAIM_HISTORY_RESIZED = "<yellow>Resized at {time}. Old: ({old-x1},{old-z1}) to ({old-x2},{old-z2}). New: ({new-x1},{new-z1}) to ({new-x2},{new-z2})";
     public static String CLAIM_HISTORY_DELETED = "<yellow>Deleted at {time} spanning from ({x1},{z1}) to ({x2},{z2}) in {world}";
-    public static String CLAIM_LIST_PLAYER = "<orange>All claims for {player}: {claims}";
+    public static String CLAIM_LIST_PLAYER = "<gold>All claims for {player}: {claims}";
     public static String PLAYER_DOESNT_EXIST = "<red>Player {player} was not found.";
     public static String CLAIM_DOESNT_EXIST = "<red>Claim not found.";
-    public static String NO_CLAIM_HISTORY = "<orange>Claim {claim} has no history.";
+    public static String NO_CLAIM_HISTORY = "<gold>Claim {claim} has no history.";
     public static String COMMAND_PLAYERS_ONLY = "<red>That command can only be used by players.";
 
 
