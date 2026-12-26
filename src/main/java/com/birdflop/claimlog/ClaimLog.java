@@ -17,6 +17,7 @@ public final class ClaimLog extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ListenerClaimDelete(), this);
         getServer().getPluginManager().registerEvents(new ListenerClaimCreate(), this);
         getServer().getPluginManager().registerEvents(new ListenerClaimResize(), this);
+        getServer().getPluginManager().registerEvents(new ListenerClaimTransfer(), this);
 
         getCommand("claimlog").setExecutor(new CommandClaimLog());
     }

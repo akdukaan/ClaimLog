@@ -23,6 +23,11 @@ public class Util {
         return String.format("#%02x%02x%02x", red, green, blue);
     }
 
+    // Escapes text for use inside a double-quoted MiniMessage tag argument
+    public static String escapeQuoted(String str) {
+        return str.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
     public static String getClaimHistoryString(@NotNull String claim) {
         List<Map<?,?>> claimLog = History.history.getMapList("claim-history." + claim);
         if (claimLog.isEmpty()) return Lang.NO_CLAIM_HISTORY.replace("{claim}", claim);
@@ -36,9 +41,14 @@ public class Util {
                 line = Lang.CLAIM_HISTORY_RESIZED;
             } else if (action.equals("delete")) {
                 line = Lang.CLAIM_HISTORY_DELETED;
+            } else if (action.equals("transfer")) {
+                line = Lang.CLAIM_HISTORY_TRANSFERRED;
             }
             for (Object key : map.keySet()) {
                 String val = (String) map.get(key);
+                if (val.isEmpty() && (key.equals("old-owner") || key.equals("new-owner"))) {
+                    val = Lang.ADMIN_CLAIM_OWNER;
+                }
                 if (key.equals("time")) {
                     long time = Long.parseLong(val);
                     Date date = new Date(time);

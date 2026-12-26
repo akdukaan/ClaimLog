@@ -19,3 +19,6 @@ permissions:
   claimlog.command.here:
     children:
       - "claimlog.command"
+  claimlog.command.reload:
+    children:
+      - "claimlog.command"

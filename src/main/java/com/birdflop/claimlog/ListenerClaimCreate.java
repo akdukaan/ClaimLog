@@ -3,13 +3,14 @@ package com.birdflop.claimlog;
 import me.ryanhamshire.GriefPrevention.Claim;
 import me.ryanhamshire.GriefPrevention.events.ClaimCreatedEvent;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 import java.util.*;
 
 public class ListenerClaimCreate implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onClaimCreate(ClaimCreatedEvent event) {
         Claim claim = event.getClaim();
         String claimId = claim.getID().toString();

@@ -1,9 +1,9 @@
 package com.birdflop.claimlog;
 
 import com.google.common.base.Throwables;
-import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.bungeecord.BungeeComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 
 public class Lang {
+    private static final boolean HAS_RICH_MESSAGES = hasRichMessages();
     private static YamlConfiguration config;
 
     public static String TIME_FORMAT = "yyyy-MM-dd HH:mm:ss z";
@@ -25,6 +26,8 @@ public class Lang {
     public static String CLAIM_HISTORY_CREATED = "<yellow>Created at {time} spanning from ({x1},{z1}) to ({x2},{z2})";
     public static String CLAIM_HISTORY_RESIZED = "<yellow>Resized at {time}. Old: ({old-x1},{old-z1}) to ({old-x2},{old-z2}). New: ({new-x1},{new-z1}) to ({new-x2},{new-z2})";
     public static String CLAIM_HISTORY_DELETED = "<yellow>Deleted at {time} spanning from ({x1},{z1}) to ({x2},{z2}) in {world}";
+    public static String CLAIM_HISTORY_TRANSFERRED = "<yellow>Transferred at {time} from {old-owner} to {new-owner}";
+    public static String ADMIN_CLAIM_OWNER = "an administrator";
     public static String CLAIM_LIST_PLAYER = "<gold>All claims for {player}: {claims}";
     public static String PLAYER_DOESNT_EXIST = "<red>Player {player} was not found.";
     public static String CLAIM_DOESNT_EXIST = "<red>Claim not found.";
@@ -40,6 +43,8 @@ public class Lang {
         CLAIM_HISTORY_CREATED = getString("claim-history-created", CLAIM_HISTORY_CREATED);
         CLAIM_HISTORY_RESIZED = getString("claim-history-resized", CLAIM_HISTORY_RESIZED);
         CLAIM_HISTORY_DELETED = getString("claim-history-deleted", CLAIM_HISTORY_DELETED);
+        CLAIM_HISTORY_TRANSFERRED = getString("claim-history-transferred", CLAIM_HISTORY_TRANSFERRED);
+        ADMIN_CLAIM_OWNER = getString("admin-claim-owner", ADMIN_CLAIM_OWNER);
         CLAIM_LIST_PLAYER = getString("claim-list-player", CLAIM_LIST_PLAYER);
         PLAYER_DOESNT_EXIST = getString("player-doesnt-exist", PLAYER_DOESNT_EXIST);
         CLAIM_DOESNT_EXIST = getString("claim-doesnt-exist", CLAIM_DOESNT_EXIST);
@@ -79,6 +84,15 @@ public class Lang {
         return config.getString(path, config.getString(path));
     }
 
+    private static boolean hasRichMessages() {
+        try {
+            CommandSender.class.getMethod("sendRichMessage", String.class);
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
+    }
+
     /**
      * Sends a message to a recipient
      *
@@ -86,8 +100,12 @@ public class Lang {
      * @param message   Message to send
      */
     public static void sendMessage(@NotNull CommandSender recipient, String message) {
-        MiniMessage mm = MiniMessage.miniMessage();
-        Component component = mm.deserialize(message);
-        Audience.audience(recipient).sendMessage(component);
+        if (HAS_RICH_MESSAGES) {
+            recipient.sendRichMessage(message);
+            return;
+        }
+        // Spigot has no Adventure support, so use the bundled copy there
+        Component component = MiniMessage.miniMessage().deserialize(message);
+        recipient.spigot().sendMessage(BungeeComponentSerializer.get().serialize(component));
     }
 }
