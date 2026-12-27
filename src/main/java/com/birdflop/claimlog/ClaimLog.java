@@ -13,6 +13,7 @@ public final class ClaimLog extends JavaPlugin {
         Config.reload();
         Lang.reload();
         History.reload();
+        if (!isEnabled()) return;
 
         getServer().getPluginManager().registerEvents(new ListenerClaimDelete(), this);
         getServer().getPluginManager().registerEvents(new ListenerClaimCreate(), this);

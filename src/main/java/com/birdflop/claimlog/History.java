@@ -26,7 +26,7 @@ public class History {
             try {
                 historyFile.createNewFile();
             } catch (IOException e) {
-                ClaimLog.plugin.getLogger().severe("Could not create history.yml file!");
+                disable("Could not create history.yml.", e);
                 return;
             }
         }
@@ -37,14 +37,21 @@ public class History {
         } catch (IOException | InvalidConfigurationException e) {
             // Keep the unreadable file, otherwise the next save would overwrite it and lose all history
             File backup = new File(ClaimLog.plugin.getDataFolder(), "history-broken-" + System.currentTimeMillis() + ".yml");
-            boolean moved = historyFile.renameTo(backup);
-            ClaimLog.plugin.getLogger().log(Level.SEVERE, "Could not load history.yml. "
-                    + (moved ? "It was kept as " + backup.getName() + "." : "It could not be backed up."), e);
+            if (!historyFile.renameTo(backup)) {
+                disable("Could not load or back up history.yml.", e);
+                return;
+            }
+            ClaimLog.plugin.getLogger().log(Level.SEVERE, "Could not load history.yml. It was kept as " + backup.getName() + ".", e);
             if (history != null) { // reload: keep the history already in memory
                 save();
                 return;
             }
         }
         history = loaded;
+    }
+
+    private static void disable(String message, Exception cause) {
+        ClaimLog.plugin.getLogger().log(Level.SEVERE, message + " Disabling ClaimLog to prevent data loss.", cause);
+        ClaimLog.plugin.getServer().getPluginManager().disablePlugin(ClaimLog.plugin);
     }
 }
