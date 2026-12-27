@@ -76,27 +76,50 @@ public class CommandClaimLog implements TabExecutor {
                 Lang.sendMessage(sender, message);
                 return true;
             }
+            Vector<Claim> claims = GriefPrevention.instance.dataStore.getPlayerData(target.getUniqueId()).getClaims();
+            List<String> deletedClaims = History.history.getStringList("deleted-claims." + target.getUniqueId());
+            // Claims this player gave away, leaving out any already listed as owned or deleted
+            List<String> transferredClaims = History.history.getStringList("transferred-claims." + target.getUniqueId());
+            transferredClaims.removeAll(deletedClaims);
+            for (Claim claim : claims) {
+                transferredClaims.remove(String.valueOf(claim.getID()));
+            }
+            // getOfflinePlayer echoes back unknown names, so the name check above does not catch them
+            if (claims.isEmpty() && deletedClaims.isEmpty() && transferredClaims.isEmpty() && !target.isOnline() && !target.hasPlayedBefore()) {
+                Lang.sendMessage(sender, Lang.PLAYER_DOESNT_EXIST.replace("{player}", args[1]));
+                return true;
+            }
             String message = Lang.CLAIM_LIST_PLAYER;
             message = message.replace("{player}", target.getName());
 
-            Vector<Claim> claims = GriefPrevention.instance.dataStore.getPlayerData(target.getUniqueId()).getClaims();
             StringBuilder claimsList = new StringBuilder();
             for (Claim claim : claims) {
                 String claimHistory = Util.getClaimHistoryString(String.valueOf(claim.getID()));
                 String color = Util.stringToHexColor(claim.getLesserBoundaryCorner().getWorld().getName());
                 claimsList.append("<").append(color).append(">")
-                        .append("<hover:show_text:\"").append(claimHistory).append("\">")
+                        .append("<hover:show_text:\"").append(Util.escapeQuoted(claimHistory)).append("\">")
                         .append("<click:suggest_command:/claimlog claim ").append(claim.getID()).append(">")
                         .append(claim.getID()).append("<reset> ");
             }
-            List<String> deletedClaims = History.history.getStringList("deleted-claims." + target.getUniqueId());
             for (String claim : deletedClaims) {
                 String claimHistory = Util.getClaimHistoryString(claim);
                 List<Map<?,?>> claimLog = History.history.getMapList("claim-history." + claim);
-                String world = (String) claimLog.getLast().get("world");
-                String color = Util.stringToHexColor(world);
+                Object world = claimLog.isEmpty() ? null : claimLog.get(claimLog.size() - 1).get("world");
+                String color = Util.stringToHexColor(String.valueOf(world));
                 claimsList.append("<").append(color).append("><st>")
-                        .append("<hover:show_text:\"").append(claimHistory).append("\">")
+                        .append("<hover:show_text:\"").append(Util.escapeQuoted(claimHistory)).append("\">")
+                        .append("<click:suggest_command:/claimlog claim ").append(claim).append(">")
+                        .append(claim).append("<reset> ");
+            }
+            for (String claim : transferredClaims) {
+                String claimHistory = Util.getClaimHistoryString(claim);
+                Object world = null;
+                for (Map<?,?> map : History.history.getMapList("claim-history." + claim)) {
+                    if (map.get("world") != null) world = map.get("world");
+                }
+                String color = Util.stringToHexColor(String.valueOf(world));
+                claimsList.append("<").append(color).append("><i>")
+                        .append("<hover:show_text:\"").append(Util.escapeQuoted(claimHistory)).append("\">")
                         .append("<click:suggest_command:/claimlog claim ").append(claim).append(">")
                         .append(claim).append("<reset> ");
             }
