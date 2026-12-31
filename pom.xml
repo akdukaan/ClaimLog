@@ -42,6 +42,7 @@
               <artifactSet>
                 <includes>
                   <include>net.kyori:*</include>
+                  <include>org.bstats:*</include>
                 </includes>
               </artifactSet>
               <filters>
@@ -57,6 +58,10 @@
                 <relocation>
                   <pattern>net.kyori</pattern>
                   <shadedPattern>com.birdflop.claimlog.libs.kyori</shadedPattern>
+                </relocation>
+                <relocation>
+                  <pattern>org.bstats</pattern>
+                  <shadedPattern>com.birdflop.claimlog.libs.bstats</shadedPattern>
                 </relocation>
               </relocations>
               <transformers>
@@ -102,6 +107,12 @@
           <artifactId>GriefPrevention</artifactId>
           <version>16.18.2</version>
           <scope>provided</scope>
+      </dependency>
+      <dependency>
+          <groupId>org.bstats</groupId>
+          <artifactId>bstats-bukkit</artifactId>
+          <version>3.2.1</version>
+          <scope>compile</scope>
       </dependency>
       <!-- Bundled for Spigot, which does not include Adventure -->
       <dependency>
