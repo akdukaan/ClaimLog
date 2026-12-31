@@ -1,5 +1,6 @@
 package com.birdflop.claimlog;
 
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class ClaimLog extends JavaPlugin {
@@ -20,6 +21,8 @@ public final class ClaimLog extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ListenerClaimTransfer(), this);
 
         getCommand("claimlog").setExecutor(new CommandClaimLog());
+
+        new Metrics(this, 36387);
     }
 
     @Override
