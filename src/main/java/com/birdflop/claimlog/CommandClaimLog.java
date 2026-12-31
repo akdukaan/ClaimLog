@@ -35,6 +35,10 @@ public class CommandClaimLog implements TabExecutor {
             Config.reload();
             Lang.reload();
             History.reload();
+            if (!ClaimLog.plugin.isEnabled()) {
+                Lang.sendMessage(sender, "<red>ClaimLog was disabled because it couldn't load history.yml. Check the server log.");
+                return true;
+            }
 
             Lang.sendMessage(sender, "<green>" + ClaimLog.plugin.getName() + " v" + ClaimLog.plugin.getDescription().getVersion() + " reloaded");
             return true;
